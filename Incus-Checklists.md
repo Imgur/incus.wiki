@@ -7,6 +7,8 @@ For each running instance,
 - [ ] Terminate the instance. 
 - [ ] Wait until autoscaling re-creates it. 
 
+Try to keep at least one instance alive at a time. 
+
 # Changing the configuration
 
 - [ ] Download the current configuration from `s3://imgur-incus/config.yml`.
