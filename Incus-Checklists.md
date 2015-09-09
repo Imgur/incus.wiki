@@ -26,5 +26,10 @@ For each running instance,
 - [ ] Your change here
 - [ ] Create new AMI using EC2 Console, making sure **NOT** to check `No reboot`. Name the AMI `incus_YYYYMMDD_XX`, where XX is how many bad AMIs you have created today
 - [ ] When the AMI completes, terminate the newly created instance.
-- [ ] Update the `incus-a`, `incus-c`, and `incus-d` launch configurations to use your new AMI
+- [ ] Create a new launch configuration
+    - [ ] Copy the old one (`incus_YYYYMMDD_XX`)
+    - [ ] Change the AMI to be your newly created AMI
+    - [ ] Change the name of the launch configuration to match the AMI
+    - [ ] Defaults should be fine until security group. Choose Filter by `EC2 Classic`, choose `incus` for the security group
+- [ ] Update the `incus-a`, `incus-c`, and `incus-d` autoscaling groups to use your new launch configuration
 - [ ] Follow "rotation" above
