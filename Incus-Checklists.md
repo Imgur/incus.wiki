@@ -4,11 +4,11 @@ Huzzah! Just merge the pull request, and Travis will automatically deploy it.
 
 If that doesn't work because Travis is down or has gone out of business or gets bought and killed by Yahoo:
 
-## What you will need
+## (Manual) What you will need
 
 * An S3 access token with at least the policies that the [CodeDeploy](https://console.aws.amazon.com/iam/home?region=us-east-1#roles/CodeDeploy) role has. It might be sufficient to just have `s3:*` and `codedeploy:*`. 
 
-## Steps
+## (Manual) Steps
 
 - [ ] Install the AWS CLI and configure with an access key with [appropriate permissions
 - [ ] Set up your [GOPATH](https://golang.org/doc/code.html#GOPATH)
