@@ -2,6 +2,8 @@
 
 Huzzah! Just merge the pull request, and Travis will automatically deploy it.
 
+Sometimes the deployment will fail on the CodeDeploy side because of timeouts. Just redeploy it (go to `Applications` -> `Incus` -> most recent revision -> `Deploy This Revision`) :) 
+
 If that doesn't work because Travis is down or has gone out of business or gets bought and killed by Yahoo:
 
 ## (Manual) What you will need
