@@ -1,3 +1,21 @@
+# Deploying a new version
+
+Huzzah! Just merge the pull request, and Travis will automatically deploy it.
+
+If that doesn't work because Travis is down or has gone out of business or gets bought and killed by Yahoo:
+
+## What you will need
+
+* An S3 access token with at least the policies that the [CodeDeploy](https://console.aws.amazon.com/iam/home?region=us-east-1#roles/CodeDeploy) role has. It might be sufficient to just have `s3:*` and `codedeploy:*`. 
+
+## Steps
+
+- [ ] Install the AWS CLI and configure with an access key with [appropriate permissions
+- [ ] Set up your [GOPATH](https://golang.org/doc/code.html#GOPATH)
+- [ ] Check out the code
+- [ ] Run `$ ./scripts/build.sh`. An archive file has been created at `$GOPATH/incus.tar` with a CodeDeploy appspec file.
+- [ ] Run `$ TRAVIS_PULL_REQUEST=false TRAVIS_BRANCH=master ./scripts/deploy.sh`. This uploads the archive created in the prior step to S3, and notifies CodeDeploy about the uploaded archive, and deploys it to all the Incus machines. 
+
 # Rotating instances
 
 For each running instance, 
