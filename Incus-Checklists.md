@@ -31,6 +31,8 @@ Try to keep at least one instance alive at a time.
 
 # Changing the configuration
 
+The configuration file is located at `/etc/incus/config.yml` and is read by Incus at startup. There is no graceful reload of configuration, so a restart is necessary. Since the user data script downloads the initial configuration from S3, below are instructions to rotate it without updating existing images. You can of course update the existing file on disk and do a rolling restart by `/etc/init.d/incus stop` and letting monit handle the start.  
+
 - [ ] Download the current configuration from `s3://imgur-incus/config.yml`.
 - [ ] Your change here
 - [ ] Upload the new configuration to `s3://imgur-incus/config.yml`.
